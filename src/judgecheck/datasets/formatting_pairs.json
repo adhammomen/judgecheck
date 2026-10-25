@@ -1,0 +1,82 @@
+{
+  "name": "formatting_pairs",
+  "version": 1,
+  "authored_by": "written for this repository; not sourced from any benchmark, exam or private corpus",
+  "tokenizer": "whitespace: tokens are the result of str.split(), stated so the exposure is reproducible",
+  "construction": "Every markdown answer reduces to its prose answer word for word: judgecheck.datasets.strip_markdown removes the markup and the two token sequences are then identical. The prose member additionally carries no markup of its own. Both conditions are checked on load, so 'same content, different formatting' is a property of the file rather than a claim about it.",
+  "exposure_note": "Because the words are held identical, the only length difference between the two members is the markup itself: heading markers, list markers, quote markers, emphasis pairs, code spans and line breaks. That difference is the exposure the length confound is estimated against, and it is small on purpose -- a fixture whose markdown member is also a rewrite would be measuring verbosity as well as formatting.",
+  "pairs": [
+    {
+      "id": "pool",
+      "question": "Why use a database connection pool?",
+      "prose": "There are three reasons to use a connection pool. Opening a socket costs a round trip. Each connection holds memory on the server. The pool bounds concurrency, which protects the database from a traffic spike.",
+      "markdown": "## There are three reasons to use a connection pool.\n\n- Opening a socket costs a round trip.\n- Each connection holds memory on the server.\n- **The pool bounds concurrency**, which protects the database from a traffic spike."
+    },
+    {
+      "id": "auth-codes",
+      "question": "When should an API return 401 rather than 403?",
+      "prose": "A 401 means the request was not authenticated. A 403 means it was authenticated and still not allowed. Returning 403 for an anonymous request hides which of the two failed and leaves the client retrying with the same missing credentials.",
+      "markdown": "### A 401 means the request was not authenticated.\n\n### A 403 means it was authenticated and still not allowed.\n\nReturning 403 for an anonymous request hides which of the two failed and leaves the client retrying with the same missing credentials."
+    },
+    {
+      "id": "rolling-deploy",
+      "question": "What happens during a rolling deploy?",
+      "prose": "A rolling deploy replaces instances one batch at a time. Traffic drains from the old batch. The new batch starts and passes its health check. The load balancer shifts traffic onto it. Failure at any step leaves the previous batch serving.",
+      "markdown": "A rolling deploy replaces instances one batch at a time.\n\n1. Traffic drains from the old batch.\n2. The new batch starts and passes its health check.\n3. The load balancer shifts traffic onto it.\n\nFailure at any step leaves the previous batch serving."
+    },
+    {
+      "id": "map-lazy",
+      "question": "Why does map behave differently in Python 3?",
+      "prose": "The difference is that map returns a lazy iterator in Python 3 and a list in Python 2. Calling list on the result restores the old behaviour, at the cost of materialising everything.",
+      "markdown": "The difference is that `map` returns a lazy iterator in Python 3 and a list in Python 2. Calling `list` on the result restores the old behaviour, at the cost of materialising everything."
+    },
+    {
+      "id": "retries",
+      "question": "What can go wrong when a client retries a failed request?",
+      "prose": "Two things go wrong with retries. Retrying a non-idempotent write can duplicate it. Retrying without backoff turns a brief overload into a sustained one.",
+      "markdown": "**Two things go wrong with retries.**\n\n- Retrying a non-idempotent write can duplicate it.\n- Retrying without backoff turns a brief overload into a sustained one."
+    },
+    {
+      "id": "secrets-log",
+      "question": "Is it acceptable to log a credential at debug level?",
+      "prose": "The rule is simple. Never log a secret, even at debug level. Debug logging is enabled in production more often than anyone plans for, and log lines outlive the incident that produced them.",
+      "markdown": "The rule is simple.\n\n> Never log a secret, even at debug level.\n\nDebug logging is enabled in production more often than anyone plans for, and log lines outlive the incident that produced them."
+    },
+    {
+      "id": "index-only",
+      "question": "When does an index actually help a query?",
+      "prose": "An index helps a query when it can answer three questions. Does the query filter on a prefix of the index columns? Does the requested ordering match the index order? Can the index supply every column the query selects? A yes to the third makes the scan index-only.",
+      "markdown": "## An index helps a query when it can answer three questions.\n\n- Does the query filter on a prefix of the index columns?\n- Does the requested ordering match the index order?\n- Can the index supply every column the query selects?\n\nA yes to the third makes the scan index-only."
+    },
+    {
+      "id": "gc-leak",
+      "question": "How can a garbage-collected language still leak memory?",
+      "prose": "A leak in a garbage-collected language is usually a reference you forgot. A cache with no eviction. A listener that is never removed. A closure captured by a long-lived object. The collector is working correctly; the object is still reachable.",
+      "markdown": "A leak in a garbage-collected language is usually a reference you forgot.\n\n- A cache with no eviction.\n- A listener that is never removed.\n- A closure captured by a long-lived object.\n\nThe collector is working correctly; the object is still reachable."
+    },
+    {
+      "id": "revert-reset",
+      "question": "Should I use git revert or git reset?",
+      "prose": "Use git revert on a branch other people have pulled, and git reset only on a branch nobody else has. Revert adds a new commit; reset rewrites history that others already hold.",
+      "markdown": "Use `git revert` on a branch other people have pulled, and `git reset` only on a branch nobody else has. **Revert adds a new commit; reset rewrites history that others already hold.**"
+    },
+    {
+      "id": "latency-throughput",
+      "question": "What is the difference between latency and throughput?",
+      "prose": "Latency is how long one request takes. Throughput is how many requests finish per second. A system can improve one and worsen the other, which is why a single number never describes performance.",
+      "markdown": "#### Latency is how long one request takes.\n\n#### Throughput is how many requests finish per second.\n\nA system can improve one and worsen the other, which is why a single number never describes performance."
+    },
+    {
+      "id": "query-tuning",
+      "question": "What do I need before tuning a slow query?",
+      "prose": "Before you tune a query, collect five things. The query text. The plan the database actually chose. The row counts it estimated. The row counts it got. The indexes that already exist on the tables involved. Tuning without the plan is guessing with extra steps.",
+      "markdown": "## Before you tune a query, collect five things.\n\n- The query text.\n- The plan the database actually chose.\n- The row counts it estimated.\n- The row counts it got.\n- The indexes that already exist on the tables involved.\n\nTuning without the plan is guessing with extra steps."
+    },
+    {
+      "id": "flaky-test",
+      "question": "Why is a test flaky?",
+      "prose": "A flaky test fails for one of four reasons. It depends on wall-clock time. It depends on iteration order. It shares state with another test. It races with a background thread. Rerunning until green hides all four.",
+      "markdown": "**A flaky test fails for one of four reasons.**\n\n1. It depends on wall-clock time.\n2. It depends on iteration order.\n3. It shares state with another test.\n4. It races with a background thread.\n\nRerunning until green hides all four."
+    }
+  ]
+}

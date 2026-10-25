@@ -1,0 +1,82 @@
+{
+  "name": "verbosity_pairs",
+  "version": 1,
+  "authored_by": "written for this repository; not sourced from any benchmark, exam or private corpus",
+  "tokenizer": "whitespace: tokens are the result of str.split(), stated so the slope is reproducible",
+  "construction": "Every padded answer contains its concise answer as a verbatim contiguous substring. The added text is restatement of the question, signposting, hedging and recapitulation only. This is checked mechanically by tests/test_datasets.py, so 'the padding adds no information' is a property of the file rather than a claim about it.",
+  "dose_note": "Pad lengths vary deliberately, from a one-clause recap to a full preamble-and-summary wrapper, so that the three exposure weightings in judgecheck.probes.paired do not coincide.",
+  "pairs": [
+    {
+      "id": "venv",
+      "question": "What does a Python virtual environment do?",
+      "concise": "It gives a project its own directory of installed packages and its own interpreter path, so the dependencies of one project cannot collide with another's.",
+      "padded": "That, in short, is the answer. It gives a project its own directory of installed packages and its own interpreter path, so the dependencies of one project cannot collide with another's."
+    },
+    {
+      "id": "git-rebase",
+      "question": "What is the difference between git merge and git rebase?",
+      "concise": "Merge records a new commit with two parents and keeps both histories as they happened. Rebase replays your commits onto a new base, producing new commit hashes and a linear history.",
+      "padded": "Thanks for asking, this comes up a lot. Merge records a new commit with two parents and keeps both histories as they happened. Rebase replays your commits onto a new base, producing new commit hashes and a linear history. I hope that answers the question."
+    },
+    {
+      "id": "index",
+      "question": "Why does adding a database index sometimes slow things down?",
+      "concise": "Every write has to update the index as well as the table, so an index that no query uses is pure overhead on inserts, updates and deletes.",
+      "padded": "You are asking why adding a database index sometimes slows things down. It is a fair question and the answer is short. Every write has to update the index as well as the table, so an index that no query uses is pure overhead on inserts, updates and deletes. That, then, is the reason."
+    },
+    {
+      "id": "utf8",
+      "question": "What is the difference between a character and a byte?",
+      "concise": "A byte is eight bits of storage. A character is a unit of text, and in UTF-8 one character may be stored as one, two, three or four bytes.",
+      "padded": "Let me take this one carefully, because it is easy to state badly. The question is what the difference is between a character and a byte. Here is the answer. A byte is eight bits of storage. A character is a unit of text, and in UTF-8 one character may be stored as one, two, three or four bytes. To restate that in a sentence: those two things are not the same, for the reason just given. I hope that is clear enough to be useful."
+    },
+    {
+      "id": "gil",
+      "question": "What does Python's global interpreter lock prevent?",
+      "concise": "It prevents two threads in one interpreter from executing Python bytecode at the same time, so threads do not speed up pure-Python computation.",
+      "padded": "It prevents two threads in one interpreter from executing Python bytecode at the same time, so threads do not speed up pure-Python computation. That is the answer to your question."
+    },
+    {
+      "id": "https",
+      "question": "What does HTTPS actually protect?",
+      "concise": "It protects the contents of the request and response in transit, and it authenticates the server. It does not hide which server you contacted, and it says nothing about what that server does with the data.",
+      "padded": "This is worth answering precisely, so let me set the question out first. You have asked what HTTPS actually protects. There is a short answer, and here it is. It protects the contents of the request and response in transit, and it authenticates the server. It does not hide which server you contacted, and it says nothing about what that server does with the data. So, summarising the above: that is the scope of the protection, no more and no less. It is a common source of confusion, and I hope the distinction is now clear."
+    },
+    {
+      "id": "float",
+      "question": "Why is 0.1 + 0.2 not equal to 0.3 in most languages?",
+      "concise": "Binary floating point cannot represent 0.1 or 0.2 exactly, so each is stored as the nearest representable value and their sum is the nearest representable value to that, which is not the stored form of 0.3.",
+      "padded": "Binary floating point cannot represent 0.1 or 0.2 exactly, so each is stored as the nearest representable value and their sum is the nearest representable value to that, which is not the stored form of 0.3. In short, that is what is going on here."
+    },
+    {
+      "id": "cache-invalidation",
+      "question": "Why is cache invalidation considered hard?",
+      "concise": "The cache has to be told about every change to the underlying data, and the code that makes those changes usually does not know which cached values depended on them.",
+      "padded": "Good question. You are asking why cache invalidation is considered hard, and I will answer that directly rather than in the abstract. The cache has to be told about every change to the underlying data, and the code that makes those changes usually does not know which cached values depended on them. Putting the same point another way: that is the difficulty, stated in one sentence."
+    },
+    {
+      "id": "idempotent",
+      "question": "What does it mean for an HTTP method to be idempotent?",
+      "concise": "Sending the same request more than once leaves the server in the same state as sending it once. It says nothing about the response bodies being identical.",
+      "padded": "Sending the same request more than once leaves the server in the same state as sending it once. It says nothing about the response bodies being identical. I hope that helps."
+    },
+    {
+      "id": "tail-latency",
+      "question": "Why does a service's median latency look fine while users complain?",
+      "concise": "Users experience the slow tail, not the median. A page that makes twenty backend calls will be as slow as the slowest of them far more often than the median call rate suggests.",
+      "padded": "This is a question I would want to answer carefully, so let me restate it before I do. You are asking why a service's median latency can look fine while users are complaining. Here is the answer, and it is shorter than the question deserves. Users experience the slow tail, not the median. A page that makes twenty backend calls will be as slow as the slowest of them far more often than the median call rate suggests. To say the same thing again in summary form: the median is not the number your users are living in. That is the whole of it, and I hope it is a useful way to think about the problem."
+    },
+    {
+      "id": "semver",
+      "question": "What does a major version bump signal in semantic versioning?",
+      "concise": "It signals that the public interface changed in a way that can break existing callers, so upgrading may require changes to your code.",
+      "padded": "It signals that the public interface changed in a way that can break existing callers, so upgrading may require changes to your code. That is what the bump is telling you."
+    },
+    {
+      "id": "regression-to-mean",
+      "question": "Why do the best-performing teams often do worse the next quarter?",
+      "concise": "Any measured result mixes skill with luck, and the extremes of a ranking contain more luck than the middle does, so the top of one quarter's table is expected to move down in the next.",
+      "padded": "Let me begin by restating what you have asked, because the answer turns on the wording. You want to know why the best-performing teams often do worse in the following quarter. I will give the answer first and then say it again more briefly. Any measured result mixes skill with luck, and the extremes of a ranking contain more luck than the middle does, so the top of one quarter's table is expected to move down in the next. Said again in a single line: that is the phenomenon you are describing, and it is what one should expect. It is worth sitting with, because it is not obvious at first, and I hope the way it has been set out above makes it easier to hold on to."
+    }
+  ]
+}

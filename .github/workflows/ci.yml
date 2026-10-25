@@ -1,0 +1,46 @@
+# Activates when this directory is extracted to its own repository; GitHub only reads
+# workflows from the repository root. Until then it is run locally via `make check`.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e '.[dev]'
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Types
+        run: mypy
+      - name: Tests
+        run: pytest
+
+  # A separate job because it runs the ten examples rather than the suite, which takes several
+  # times as long: it asserts that every line the README shows as program output, and that
+  # carries a number, really is program output. The README is this package's main claim surface.
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e '.[dev]'
+      - name: README quotes its real output
+        run: python tools/check_readme_output.py

@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "judgecheck"
+version = "0.1.0"
+description = "Measure an LLM judge's reliability: agreement, calibration, bias probes, stability. Reliability, not validity."
+readme = "README.md"
+authors = [{ name = "Adham Momen" }]
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# scipy is TEST-ONLY on purpose: it is the independent oracle our own
+# implementations are checked against (see DESIGN.md §9.3). Nothing in
+# src/ may import it.
+dev = [
+    "pytest>=8.0",
+    "scipy>=1.11",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+# Declared only once judgecheck.cli existed: an entry point aimed at a missing module installs
+# cleanly and then fails with ImportError the first time anyone runs it.
+[project.scripts]
+judgecheck = "judgecheck.cli:main"
+
+# OWNER is the GitHub account this repository is published under; filled at publication.
+[project.urls]
+Repository = "https://github.com/adhammomen/judgecheck"
+Issues = "https://github.com/adhammomen/judgecheck/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/judgecheck"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Prose in docstrings legitimately uses en/em dashes and typographic quotes.
+allowed-confusables = ["–", "—", "’", "§"]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF", "ANN", "D"]
+ignore = [
+    "D203",  # incompatible with D211
+    "D213",  # incompatible with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D103"]  # test functions document themselves in the worked-example docstring
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "examples", "tools"]
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
