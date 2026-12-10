@@ -8,11 +8,12 @@ agreement against human labels and against other judges, calibration, five runna
 and run-to-run stability — offline, deterministic, and reproducible without an API key.
 
 > **Status:** version 0.1.0, feature-complete against [`DESIGN.md`](DESIGN.md), no release
-> made. Everything runs offline from a clean clone with no API key: 1011 tests, `ruff` and
-> `mypy --strict` clean, ten runnable examples, and one command that turns a ratings file into
+> made. Everything runs offline from a clean clone with no API key: 1013 tests, `ruff` and
+> `mypy --strict` clean, eleven runnable examples, and one command that turns a ratings file into
 > a full report. The numbers below are outputs of this code on data generated in the snippets
-> themselves — not benchmark results, not claims about any real judge — and every quoted line
-> is checked against fresh output by `make readme-check`.
+> themselves — not benchmark results, not claims about any real judge — except one section that
+> runs the report on published MT-Bench votes, and every quoted line is checked against fresh
+> output by `make readme-check`.
 
 ## One command
 
@@ -84,6 +85,36 @@ probes cannot be computed from a ratings file at all — each is an experiment w
 arm — so the report embeds recorded probe results passed via `--probe` (a probe result's
 `to_dict()` as JSON) and otherwise prints, per probe, exactly what running it would take.
 "Not measured" is never rendered as "unbiased".
+
+### On real votes: GPT-4 and 65 human raters on MT-Bench
+
+Every other number in this README comes from ratings generated in the snippet. This one does
+not. `examples/data/mt_bench_ratings.json` holds the MT-Bench human-judgment release
+(`lmsys/mt_bench_human_judgments`, Zheng et al., 2023, CC BY 4.0): 3,355 pairwise votes by 65
+human raters and 2,400 by GPT-4, each saying which of two models answered an MT-Bench turn
+better, or that they tied. `tools/mt_bench_ratings.py` converted it (one unit per question, turn
+and model pair; values `A`, `B`, `tie`; the release's one repeated human vote dropped), and the
+report runs on it unchanged:
+
+```
+$ python examples/mt_bench.py              # a minute or two, no key, no network
+5754 ratings of 2400 units by 66 raters (unbalanced), level=nominal, categories=['A', 'B', 'tie']; ratings per unit min=1 max=8; 586 unit(s) rated only once (excluded from agreement)
+...
+- **all raters, first runs** (...): 0.4886, 95% CI [0.4628, 0.5148] resampled from 2400 unit(s), B=2000, seed=20260810; P(<0.667) = 1.000; P(<0.8) = 1.000
+- **human panel** (...): 0.4849, 95% CI [0.4439, 0.5210] resampled from 1814 unit(s), B=2000, seed=20260810; P(<0.667) = 1.000; P(<0.8) = 1.000
+...
+- **judge:gpt4_pair vs human:expert_38**, alpha: 0.7285, 95% CI [0.5328, 0.8924] resampled from 44 unit(s), B=2000, seed=20260810; P(<0.667) = 0.280; P(<0.8) = 0.850
+...
+- **judge:gpt4_pair vs human:expert_50**, alpha: 0.1041, 95% CI [-0.0879, 0.3006] resampled from 48 unit(s), B=2000, seed=20260810; P(<0.667) = 1.000; P(<0.8) = 1.000
+```
+
+Adding GPT-4 to the panel leaves α where the humans put it (0.4886 with GPT-4, 0.4849 without),
+so on these items the judge behaves like one more member of the panel. That is the whole of
+what the data can say, because the panel itself sits at α = 0.48, with the entire interval below
+0.667: these labels cannot certify any rater at the conventional bar, the humans included.
+Against single humans with 40 or more shared units, GPT-4's α runs from 0.10 (expert_50) to 0.73
+(expert_38), with intervals about 0.4 wide. Quoted alone, one annotator's agreement figure is a
+statement about the annotator as much as the judge.
 
 ## What works today
 
@@ -743,7 +774,7 @@ make regen         # rewrite the generated dataset from its committed generator 
 ```
 
 `make check` is what CI runs. `make readme-check` is separate because it runs the examples
-rather than the suite: it collects the real stdout of all ten of them plus `judgecheck report
+rather than the suite: it collects the real stdout of all eleven of them plus `judgecheck report
 --example`, and requires that every line the README shows as program output **and that carries
 a number** appears in that output verbatim, allowing only `...` elisions. A README quoting
 numbers its code no longer prints is the same defect this package exists to catch elsewhere, so

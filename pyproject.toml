@@ -65,7 +65,8 @@ files = ["src", "tests", "examples", "tools"]
 plugins = []
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "matplotlib.*"]
+# pyarrow: only tools/mt_bench_ratings.py imports it, to read the MT-Bench release once.
+module = ["scipy.*", "matplotlib.*", "pyarrow.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

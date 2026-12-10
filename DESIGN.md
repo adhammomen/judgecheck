@@ -728,7 +728,7 @@ Statistical correctness *is* the product; a subtly wrong α is worse than no α.
    main claim surface and most of it is fenced blocks introduced by a `$ python examples/…`
    prompt, which is a promise that running the command produces those bytes. That promise
    decays silently — an estimator changes, a seed moves, a line gets reflowed to fit the page.
-   `tools/check_readme_output.py` (`make readme-check`, its own CI job) runs all ten examples
+   `tools/check_readme_output.py` (`make readme-check`, its own CI job) runs all eleven examples
    plus `judgecheck report --example` and requires every quoted line **carrying a digit** to
    appear in that output verbatim; only `...` elisions are permitted, whole-line or in-line.
    Reflowing a line, merging two output lines, or annotating a quoted line with a formula all
