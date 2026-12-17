@@ -17,8 +17,6 @@ and run-to-run stability — offline, deterministic, and reproducible without an
 
 ## One command
 
-<!-- OWNER is the GitHub account this repository is published under; filled at publication. -->
-
 ```bash
 git clone https://github.com/adhammomen/judgecheck.git && cd judgecheck
 python3 -m venv .venv && .venv/bin/pip install .   # numpy + matplotlib; installs the CLI

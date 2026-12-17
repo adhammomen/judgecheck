@@ -31,7 +31,6 @@ dev = [
 [project.scripts]
 judgecheck = "judgecheck.cli:main"
 
-# OWNER is the GitHub account this repository is published under; filled at publication.
 [project.urls]
 Repository = "https://github.com/adhammomen/judgecheck"
 Issues = "https://github.com/adhammomen/judgecheck/issues"
